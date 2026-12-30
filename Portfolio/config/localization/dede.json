@@ -116,6 +116,9 @@
 		"readPdf": "PDF LESEN",
 		"pdf": "/thesis/Msc_Thesis.pdf"
 	},
+	"blogPage": {
+		"comingSoon": "Demnächst — gute Dinge brauchen ein bisschen Zeit."
+	},
 	"a11y": {
 		"backToTop": "Nach oben",
 		"toggleTheme": "Zwischen hellem und dunklem Thema wechseln"

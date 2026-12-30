@@ -116,6 +116,9 @@
 		"readPdf": "LÄS PDF",
 		"pdf": "/thesis/Msc_Thesis.pdf"
 	},
+	"blogPage": {
+		"comingSoon": "Kommer snart — bra saker tar lite tid."
+	},
 	"a11y": {
 		"backToTop": "Till toppen",
 		"toggleTheme": "Växla mellan ljust och mörkt tema"

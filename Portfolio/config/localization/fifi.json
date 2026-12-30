@@ -116,6 +116,9 @@
 		"readPdf": "LUE PDF",
 		"pdf": "/thesis/Msc_Thesis.pdf"
 	},
+	"blogPage": {
+		"comingSoon": "Tulossa pian — hyvät asiat vievät vähän aikaa."
+	},
 	"a11y": {
 		"backToTop": "Takaisin alkuun",
 		"toggleTheme": "Vaihda vaalean ja tumman teeman välillä"

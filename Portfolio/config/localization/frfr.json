@@ -116,6 +116,9 @@
 		"readPdf": "LIRE LE PDF",
 		"pdf": "/thesis/Msc_Thesis.pdf"
 	},
+	"blogPage": {
+		"comingSoon": "À venir bientôt — les bonnes choses prennent un peu de temps."
+	},
 	"a11y": {
 		"backToTop": "Retour en haut",
 		"toggleTheme": "Basculer entre le thème clair et sombre"

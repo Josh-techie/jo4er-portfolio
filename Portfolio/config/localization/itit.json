@@ -116,6 +116,9 @@
 		"readPdf": "LEGGI PDF",
 		"pdf": "/thesis/Msc_Thesis.pdf"
 	},
+	"blogPage": {
+		"comingSoon": "Prossimamente — le cose belle richiedono un po' di tempo."
+	},
 	"a11y": {
 		"backToTop": "Torna in alto",
 		"toggleTheme": "Passa dal tema chiaro a quello scuro"

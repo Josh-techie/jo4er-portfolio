@@ -1,6 +1,5 @@
 import React, { useContext } from "react";
 import styled from "styled-components";
-import Link from "next/link";
 import { SettingsContext } from "@/context/SettingsContext";
 import { ContainerTitleSection, TitleSection } from "@/styles/ui";
 
@@ -28,12 +27,6 @@ const Text = styled.p`
 	margin-bottom: 20px;
 `;
 
-const BackLink = styled.a`
-	color: ${(props) => props.theme.colors.branding};
-	font-weight: 700;
-	text-decoration: none;
-`;
-
 export default function Blog() {
 	const { language } = useContext(SettingsContext);
 
@@ -43,10 +36,7 @@ export default function Blog() {
 				<TitleSection>{language.navbarMenu.labelBlog}</TitleSection>
 			</ContainerTitleSection>
 			<Card>
-				<Text>Your nested CTF and technical articles will be published here.</Text>
-				<Link href="/" passHref legacyBehavior>
-					<BackLink>Back to portfolio</BackLink>
-				</Link>
+				<Text>{language.blogPage.comingSoon}</Text>
 			</Card>
 		</Page>
 	);
