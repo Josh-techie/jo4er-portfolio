@@ -1,13 +1,22 @@
 export function scrollToSection(event) {
-    event.preventDefault();
-    try {
-        var section = document.querySelector(event.target.parentElement.getAttribute('href'));
-        if (section == null) { // For Lottie Animations
-            section = document.querySelector(event.target.getAttribute('href'));
-        }
-        section.scrollIntoView({ behavior: "smooth" });
-    } catch (error) {
-        console.error(error);
-        console.error(event.target);
-    }
+	event.preventDefault();
+
+	const anchor = event.currentTarget?.getAttribute("href");
+	const hash = anchor?.startsWith("/#") ? anchor.substring(1) : anchor;
+
+	if (!hash?.startsWith("#")) {
+		return;
+	}
+
+	if (window.location.pathname !== "/") {
+		window.location.assign(`/${hash}`);
+		return;
+	}
+
+	if (window.location.hash !== hash) {
+		window.history.pushState(null, "", hash);
+	}
+
+	const section = document.querySelector(hash);
+	section?.scrollIntoView({ behavior: "smooth" });
 }

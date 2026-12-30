@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect, useState } from "react";
 
 //Third part librarys
 import Link from "next/link";
@@ -39,13 +39,14 @@ const HeaderContainer = styled.header`
 	position: fixed;
 	top: 0;
 	z-index: 3;
-
-	//Deixar header com efeito de Glassmorphin
-	//background-color: rgba(0, 0, 0, 0.1) !important;
+	background-color: ${(props) =>
+		props.isScrolled ? (props.theme.name === "dark" ? "rgba(22, 22, 22, 0.82)" : "rgba(238, 238, 238, 0.82)") : "transparent"};
 	backdrop-filter: saturate(180%) blur(30px);
 	-webkit-backdrop-filter: saturate(180%) blur(30px);
+	border-bottom: 1px solid ${(props) => (props.isScrolled ? `${props.theme.colors.branding}33` : "transparent")};
+	transition: background-color 0.25s ease, border-color 0.25s ease;
 
-	@media (max-width: 600px) {
+	@media (max-width: 1100px) {
 		justify-content: space-between;
 	}
 `;
@@ -60,7 +61,7 @@ const LogoContainer = styled.div`
 		opacity: 0.8;
 	}
 
-	@media (max-width: 600px) {
+	@media (max-width: 1100px) {
 		margin-left: 30px;
 	}
 `;
@@ -85,7 +86,7 @@ const NavbarOptionContainer = styled.div`
 	align-items: center;
 	justify-content: center;
 
-	@media (max-width: 600px) {
+	@media (max-width: 1100px) {
 		display: none;
 	}
 `;
@@ -96,7 +97,7 @@ const SwitchMenuContainer = styled.div`
 	justify-content: center;
 	margin-right: 20px;
 
-	@media (min-width: 601px) {
+	@media (min-width: 1101px) {
 		display: none;
 	}
 `;
@@ -113,7 +114,7 @@ const ControlsContainer = styled.div`
 		margin-left: 10px;
 	}
 
-	@media (max-width: 600px) {
+	@media (max-width: 1100px) {
 		gap: 5px;
 		margin-left: 5px;
 	}
@@ -166,6 +167,7 @@ const NavbarOption = styled.h4`
 	}
 `;
 
+
 const SideBarTheme = styled.aside`
 	display: flex;
 	align-items: center;
@@ -176,17 +178,25 @@ const SideBarTheme = styled.aside`
 	position: fixed;
 	left: 0;
 
-	@media (max-width: 600px) {
+	@media (max-width: 1100px) {
 		display: none;
 	}
 `;
 
 export default function LayoutTemplate({ children }) {
 	const { language } = useContext(SettingsContext);
+	const [isScrolled, setIsScrolled] = useState(false);
+
+	useEffect(() => {
+		const handleScroll = () => setIsScrolled(window.scrollY > 20);
+		handleScroll();
+		window.addEventListener("scroll", handleScroll, { passive: true });
+		return () => window.removeEventListener("scroll", handleScroll);
+	}, []);
 
 	return (
 		<>
-			<HeaderContainer>
+			<HeaderContainer isScrolled={isScrolled}>
 				<Fade direction="down" delay={100} duration={200}>
 					<Link style={{ textDecoration: "none" }} href="/" passHref>
 						<LogoContainer>
@@ -198,39 +208,37 @@ export default function LayoutTemplate({ children }) {
 				</Fade>
 
 				<NavbarOptionContainer>
-					<Fade direction="down" delay={100} duration={200}>
-						<a style={{ textDecoration: "none" }} href="#section-home" onClick={scrollToSection}>
-							<NavbarOption>{language.navbarMenu.labelHome}</NavbarOption>
-						</a>
-					</Fade>
-
-					<Fade direction="down" delay={200} duration={200}>
-						<a style={{ textDecoration: "none" }} href="#section-services" onClick={scrollToSection}>
-							<NavbarOption>{language.navbarMenu.labelServices}</NavbarOption>
-						</a>
-					</Fade>
-
 					<Fade direction="down" delay={300} duration={200}>
-						<a style={{ textDecoration: "none" }} href="#section-a-propos" onClick={scrollToSection}>
+						<a style={{ textDecoration: "none" }} href="/#section-a-propos" onClick={scrollToSection}>
 							<NavbarOption>{language.navbarMenu.labelAboutMe}</NavbarOption>
 						</a>
 					</Fade>
 					<Fade direction="down" delay={400} duration={200}>
-						<a style={{ textDecoration: "none" }} href="#section-portifolio" onClick={scrollToSection}>
+						<a style={{ textDecoration: "none" }} href="/#section-portifolio" onClick={scrollToSection}>
 							<NavbarOption>{language.navbarMenu.labelPortifolio}</NavbarOption>
 						</a>
 					</Fade>
 					<Fade direction="down" delay={500} duration={200}>
-						<a style={{ textDecoration: "none" }} href="#section-experience" onClick={scrollToSection}>
+						<a style={{ textDecoration: "none" }} href="/#section-experience" onClick={scrollToSection}>
 							<NavbarOption>{language.navbarMenu.labelExperience}</NavbarOption>
 						</a>
 					</Fade>
 					<Fade direction="down" delay={600} duration={200}>
-						<a style={{ textDecoration: "none" }} href="#section-certificates" onClick={scrollToSection}>
+						<a style={{ textDecoration: "none" }} href="/#section-certificates" onClick={scrollToSection}>
 							<NavbarOption>{language.navbarMenu.labelCertificates}</NavbarOption>
 						</a>
 					</Fade>
 					<Fade direction="down" delay={700} duration={200}>
+						<a style={{ textDecoration: "none" }} href="/#section-publications" onClick={scrollToSection}>
+							<NavbarOption>{language.navbarMenu.labelPublications}</NavbarOption>
+						</a>
+					</Fade>
+					<Fade direction="down" delay={800} duration={200}>
+						<Link style={{ textDecoration: "none" }} href="/blog" target="_blank" rel="noopener noreferrer">
+							<NavbarOption>{language.navbarMenu.labelBlog}</NavbarOption>
+						</Link>
+					</Fade>
+					<Fade direction="down" delay={900} duration={200}>
 						<ControlsContainer>
 							<LanguageDropdown />
 							<SwitchThemeButton />

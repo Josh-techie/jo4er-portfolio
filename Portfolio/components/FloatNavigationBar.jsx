@@ -1,16 +1,17 @@
 import React, { useState, useContext } from "react";
 import styled from "styled-components";
+import Link from "next/link";
 
 //Contexto
 import { SettingsContext } from "@/context/SettingsContext";
 
 //Ícones
-import { Home } from "@styled-icons/heroicons-solid/Home";
-import { Code } from "@styled-icons/fluentui-system-regular/Code";
 import { Timeline } from "@styled-icons/fluentui-system-regular/Timeline";
 import { FolderBriefcase } from "@styled-icons/fluentui-system-filled/FolderBriefcase";
 import { Badge } from "@styled-icons/material-outlined/Badge";
 import { WorkspacePremium } from "@styled-icons/material-outlined/WorkspacePremium";
+import { School } from "@styled-icons/material-outlined/School";
+import { Newspaper } from "@styled-icons/material-outlined/Newspaper";
 import { scrollToSection } from "./SmoothScroll";
 
 const NavigationBar = styled.nav`
@@ -18,7 +19,7 @@ const NavigationBar = styled.nav`
 	align-items: center;
 	justify-content: space-evenly;
 	flex-direction: row;
-	width: 400px;
+	width: 480px;
 	height: 60px;
 	border-radius: 100px;
 	position: fixed;
@@ -29,12 +30,12 @@ const NavigationBar = styled.nav`
 	-webkit-backdrop-filter: blur(16px) saturate(180%);
 	background-color: #00000040;
 
-	@media (min-width: 601px) {
+	@media (min-width: 1101px) {
 		display: none;
 		width: 100%;
 	}
 
-	@media (max-width: 601px) {
+	@media (max-width: 1100px) {
 		width: 80%;
 	}
 
@@ -71,16 +72,15 @@ export default function FloatNavigationBar(props) {
 	const [active, setActive] = useState("#section-home");
 
 	const navigationOptions = [
-		{ href: "#section-home", Icon: Home, label: language.navbarMenu.labelHome },
-		{ href: "#section-services", Icon: Code, label: language.navbarMenu.labelServices },
-		{ href: "#section-a-propos", Icon: Timeline, label: language.navbarMenu.labelAboutMe },
-		{ href: "#section-portifolio", Icon: FolderBriefcase, label: language.navbarMenu.labelPortifolio },
-		{ href: "#section-experience", Icon: Badge, label: language.navbarMenu.labelExperience },
-		{ href: "#section-certificates", Icon: WorkspacePremium, label: language.navbarMenu.labelCertificates },
+		{ href: "/#section-a-propos", Icon: Timeline, label: language.navbarMenu.labelAboutMe },
+		{ href: "/#section-portifolio", Icon: FolderBriefcase, label: language.navbarMenu.labelPortifolio },
+		{ href: "/#section-experience", Icon: Badge, label: language.navbarMenu.labelExperience },
+		{ href: "/#section-certificates", Icon: WorkspacePremium, label: language.navbarMenu.labelCertificates },
+		{ href: "/#section-publications", Icon: School, label: language.navbarMenu.labelPublications },
 	];
 
 	return (
-		<NavigationBar aria-label={language.navbarMenu.labelHome}>
+		<NavigationBar aria-label={language.navbarMenu.labelPublications}>
 			{navigationOptions.map((option) => (
 				<a
 					key={option.href}
@@ -100,6 +100,17 @@ export default function FloatNavigationBar(props) {
 					</NavOption>
 				</a>
 			))}
+			<Link
+				href="/blog"
+				target="_blank"
+				rel="noopener noreferrer"
+				title={language.navbarMenu.labelBlog}
+				aria-label={language.navbarMenu.labelBlog}
+				style={{ textDecoration: "none" }}>
+				<NavOption>
+					<Newspaper aria-hidden="true" />
+				</NavOption>
+			</Link>
 		</NavigationBar>
 	);
 }

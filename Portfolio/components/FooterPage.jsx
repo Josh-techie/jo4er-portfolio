@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
+import Link from "next/link";
 import styled from "styled-components";
 import { Fade } from "react-awesome-reveal";
 
@@ -264,24 +265,30 @@ export default function FooterPage(props) {
 				<Fade triggerOnce>
 					<SectionFooterMenu>
 						<FooterTextTitle>{language.footer.labelNavigation.title}</FooterTextTitle>
-						<a style={{ textDecoration: "none" }} href="#section-home" onClick={scrollToSection}>
+						<a style={{ textDecoration: "none" }} href="/#section-home" onClick={scrollToSection}>
 							<FooterText>{language.footer.labelNavigation.labelHome}</FooterText>
 						</a>
-						<a style={{ textDecoration: "none" }} href="#section-services" onClick={scrollToSection}>
+						<a style={{ textDecoration: "none" }} href="/#section-services" onClick={scrollToSection}>
 							<FooterText>{language.footer.labelNavigation.labelServices}</FooterText>
 						</a>
-						<a style={{ textDecoration: "none" }} href="#section-a-propos" onClick={scrollToSection}>
+						<a style={{ textDecoration: "none" }} href="/#section-a-propos" onClick={scrollToSection}>
 							<FooterText>{language.footer.labelNavigation.labelAboutMe}</FooterText>
 						</a>
-						<a style={{ textDecoration: "none" }} href="#section-portifolio" onClick={scrollToSection}>
+						<a style={{ textDecoration: "none" }} href="/#section-portifolio" onClick={scrollToSection}>
 							<FooterText>{language.footer.labelNavigation.labelPortifolio}</FooterText>
 						</a>
-						<a style={{ textDecoration: "none" }} href="#section-experience" onClick={scrollToSection}>
+						<a style={{ textDecoration: "none" }} href="/#section-experience" onClick={scrollToSection}>
 							<FooterText>{language.footer.labelNavigation.labelExperience}</FooterText>
 						</a>
-						<a style={{ textDecoration: "none" }} href="#section-certificates" onClick={scrollToSection}>
+						<a style={{ textDecoration: "none" }} href="/#section-certificates" onClick={scrollToSection}>
 							<FooterText>{language.footer.labelNavigation.labelCertificates}</FooterText>
 						</a>
+						<a style={{ textDecoration: "none" }} href="/#section-publications" onClick={scrollToSection}>
+							<FooterText>{language.navbarMenu.labelPublications}</FooterText>
+						</a>
+						<Link style={{ textDecoration: "none" }} href="/blog" target="_blank" rel="noopener noreferrer">
+							<FooterText>{language.navbarMenu.labelBlog}</FooterText>
+						</Link>
 					</SectionFooterMenu>
 				</Fade>
 

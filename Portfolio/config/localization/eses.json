@@ -1,12 +1,14 @@
 {
 	"id": "eses",
 	"navbarMenu": {
-		"labelHome": "MENÚ PRINCIPAL",
 		"labelServices": "MIS ESPECIALIDADES",
 		"labelAboutMe": "WHOAMI",
 		"labelPortifolio": "PROYECTOS",
 		"labelExperience": "EXPERIENCIAS",
-		"labelCertificates": "CERTIFICACIONES"
+		"labelCertificates": "CERTIFICACIONES",
+		"labelArticles": "ARTÍCULOS",
+		"labelPublications": "PUBLICACIONES",
+		"labelBlog": "BLOG"
 	},
 	"landingPage": {
 		"apresentationText": "Hello World,",
@@ -105,6 +107,14 @@
 		"verifyLabel": "Verificar credencial",
 		"viewLabel": "Ver certificado",
 		"emptyState": "Aún no hay certificaciones en esta categoría."
+	},
+	"publicationsPage": {
+		"title": "PUBLICACIONES",
+		"name": "Trabajo de máster",
+		"year": "2026",
+		"summary": "Los detalles de la publicación y el resumen del trabajo se añadirán aquí.",
+		"readPdf": "LEER PDF",
+		"pdf": "/thesis/Msc_Thesis.pdf"
 	},
 	"a11y": {
 		"backToTop": "Volver arriba",

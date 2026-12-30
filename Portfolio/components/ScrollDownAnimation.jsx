@@ -78,7 +78,7 @@ export default function ScrollDownAnimation() {
 
 	return (
 		<ContainerLottie>
-			<a style={{ textDecoration: "none" }} href="#section-services" onClick={scrollToSection}>
+			<a style={{ textDecoration: "none" }} href="/#section-services" onClick={scrollToSection}>
 				<Lottie
 					ref={lottieRef}
 					style={{ pointerEvents: "none", height: "100%", width: "100%" }}

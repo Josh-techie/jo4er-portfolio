@@ -182,7 +182,7 @@ export default function HomePage() {
 								</p>
 							))}
 					</SubTitleLanding>
-					<a href="#section-a-propos" onClick={scrollToSection}>
+					<a href="/#section-a-propos" onClick={scrollToSection}>
 						<ButtonSaibaMais>{language.landingPage.buttonText}</ButtonSaibaMais>
 					</a>
 					<SocialNetworkRowStack />

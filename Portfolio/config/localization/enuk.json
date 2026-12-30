@@ -1,12 +1,14 @@
 {
 	"id": "enuk",
 	"navbarMenu": {
-		"labelHome": "MAIN MENU",
 		"labelServices": "MY FIELDS",
 		"labelAboutMe": "WHOAMI",
 		"labelPortifolio": "PROJECTS",
 		"labelExperience": "EXPERIENCES",
-		"labelCertificates": "CERTIFICATIONS"
+		"labelCertificates": "CERTIFICATIONS",
+		"labelArticles": "ARTICLES",
+		"labelPublications": "PUBLICATIONS",
+		"labelBlog": "BLOG"
 	},
 	"landingPage": {
 		"apresentationText": "Hello World,",
@@ -105,6 +107,14 @@
 		"verifyLabel": "Verify credential",
 		"viewLabel": "View certificate",
 		"emptyState": "No certification in this category yet."
+	},
+	"publicationsPage": {
+		"title": "PUBLICATIONS",
+		"name": "Master's Thesis",
+		"year": "2026",
+		"summary": "Publication details and the thesis abstract will be added here.",
+		"readPdf": "READ PDF",
+		"pdf": "/thesis/Msc_Thesis.pdf"
 	},
 	"a11y": {
 		"backToTop": "Back to top",

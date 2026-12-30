@@ -1,12 +1,14 @@
 {
 	"id": "itit",
 	"navbarMenu": {
-		"labelHome": "MENU PRINCIPALE",
 		"labelServices": "LE MIE COMPETENZE",
 		"labelAboutMe": "WHOAMI",
 		"labelPortifolio": "PROGETTI",
 		"labelExperience": "ESPERIENZE",
-		"labelCertificates": "CERTIFICAZIONI"
+		"labelCertificates": "CERTIFICAZIONI",
+		"labelArticles": "ARTICOLI",
+		"labelPublications": "PUBBLICAZIONI",
+		"labelBlog": "BLOG"
 	},
 	"landingPage": {
 		"apresentationText": "Hello World,",
@@ -105,6 +107,14 @@
 		"verifyLabel": "Verifica credenziale",
 		"viewLabel": "Vedi certificato",
 		"emptyState": "Nessuna certificazione in questa categoria per ora."
+	},
+	"publicationsPage": {
+		"title": "PUBBLICAZIONI",
+		"name": "Tesi di laurea magistrale",
+		"year": "2026",
+		"summary": "I dettagli della pubblicazione e l'abstract della tesi saranno aggiunti qui.",
+		"readPdf": "LEGGI PDF",
+		"pdf": "/thesis/Msc_Thesis.pdf"
 	},
 	"a11y": {
 		"backToTop": "Torna in alto",

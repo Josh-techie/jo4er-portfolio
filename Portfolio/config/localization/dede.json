@@ -1,12 +1,14 @@
 {
 	"id": "dede",
 	"navbarMenu": {
-		"labelHome": "HAUPTMENÜ",
 		"labelServices": "MEINE FACHGEBIETE",
 		"labelAboutMe": "WHOAMI",
 		"labelPortifolio": "PROJEKTE",
 		"labelExperience": "ERFAHRUNGEN",
-		"labelCertificates": "ZERTIFIZIERUNGEN"
+		"labelCertificates": "ZERTIFIZIERUNGEN",
+		"labelArticles": "ARTIKEL",
+		"labelPublications": "PUBLIKATIONEN",
+		"labelBlog": "BLOG"
 	},
 	"landingPage": {
 		"apresentationText": "Hello World,",
@@ -105,6 +107,14 @@
 		"verifyLabel": "Nachweis prüfen",
 		"viewLabel": "Zertifikat ansehen",
 		"emptyState": "Noch keine Zertifizierung in dieser Kategorie."
+	},
+	"publicationsPage": {
+		"title": "PUBLIKATIONEN",
+		"name": "Masterarbeit",
+		"year": "2026",
+		"summary": "Publikationsdetails und die Zusammenfassung der Abschlussarbeit werden hier ergänzt.",
+		"readPdf": "PDF LESEN",
+		"pdf": "/thesis/Msc_Thesis.pdf"
 	},
 	"a11y": {
 		"backToTop": "Nach oben",
